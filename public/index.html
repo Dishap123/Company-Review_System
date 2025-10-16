@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Review System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Company Review System</h1>
+        <nav>
+            <button onclick="showSection('users')">Users</button>
+            <button onclick="showSection('companies')">Companies</button>
+            <button onclick="showSection('reviews')">Reviews</button>
+            <button onclick="showSection('likes')">Likes</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Users Section -->
+        <section id="users" class="section">
+            <h2>Users</h2>
+            <form id="userForm">
+                <label for="userName">Name:</label>
+                <input type="text" id="userName" required>
+                <label for="userEmail">Email:</label>
+                <input type="email" id="userEmail" required>
+                <label for="userPassword">Password:</label>
+                <input type="password" id="userPassword" required>
+                <label for="userRole">Role:</label>
+                <select id="userRole" required>
+                    <option value="Admin">Admin</option>
+                    <option value="Alumni">Alumni</option>
+                    <option value="Student">Student</option>
+                </select>
+                <button type="submit">Create User</button>
+            </form>
+            <button onclick="loadUsers()">Load All Users</button>
+            <div id="usersList"></div>
+        </section>
+
+        <!-- Companies Section -->
+        <section id="companies" class="section hidden">
+            <h2>Companies</h2>
+            <form id="companyForm">
+                <label for="companyName">Name:</label>
+                <input type="text" id="companyName" required>
+                <label for="companyLocation">Location:</label>
+                <input type="text" id="companyLocation">
+                <label for="companyIndustry">Industry:</label>
+                <input type="text" id="companyIndustry">
+                <label for="companyEmail">Email:</label>
+                <input type="email" id="companyEmail" required>
+                <label for="adminEmail">Admin Email (for verification):</label>
+                <input type="email" id="adminEmail" required>
+                <button type="submit">Create Company</button>
+            </form>
+            <button onclick="loadCompanies()">Load All Companies</button>
+            <div id="companiesList"></div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="section hidden">
+            <h2>Reviews</h2>
+            <form id="reviewForm">
+                <label for="reviewCompany">Company ID:</label>
+                <input type="text" id="reviewCompany" required>
+                <label for="reviewEmail">Alumni Email:</label>
+                <input type="email" id="reviewEmail" required>
+                <label for="reviewText">Review:</label>
+                <textarea id="reviewText" required></textarea>
+                <button type="submit">Create Review</button>
+            </form>
+            <button onclick="loadReviews()">Load All Reviews</button>
+            <div id="reviewsList"></div>
+        </section>
+
+        <!-- Likes Section -->
+        <section id="likes" class="section hidden">
+            <h2>Likes</h2>
+            <form id="likeForm">
+                <label for="likeReview">Review ID:</label>
+                <input type="text" id="likeReview" required>
+                <label for="likeStudent">Student ID:</label>
+                <input type="text" id="likeStudent" required>
+                <button type="submit">Like Review</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
